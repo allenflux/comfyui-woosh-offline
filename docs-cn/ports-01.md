@@ -1,4 +1,4 @@
-# ComfyUI-Woosh · 接线图册
+# Woosh · 接线图册
 
 [返回节点索引](../README.md#catalog)
 
@@ -15,15 +15,7 @@
 
 工作流标识 `WooshTextEncode`　·　菜单 `Woosh/Conditioning`
 
-```mermaid
-flowchart LR
-    N["Woosh TextConditioning"]
-    A["mode · COMBO"] -->|必填| N
-    N -->|输出| Z["text_conditioning · WOOSH_TEXT_COND"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Woosh TextConditioning · 接线图](art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -36,15 +28,7 @@ flowchart LR
 
 工作流标识 `WooshLoadFlow`　·　菜单 `Woosh/Loaders`
 
-```mermaid
-flowchart LR
-    N["Woosh Model Loader"]
-    A["model_name · COMBO<br/>model_type · COMBO"] -->|必填| N
-    N -->|输出| Z["gen_model · WOOSH_GEN_MODEL"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Woosh Model Loader · 接线图](art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -58,17 +42,7 @@ flowchart LR
 
 工作流标识 `WooshSample`　·　菜单 `Woosh/Sampling`
 
-```mermaid
-flowchart LR
-    N["Woosh Sampler"]
-    A["cfg · FLOAT<br/>force_offload · BOOLEAN<br/>gen_model · WOOSH_GEN_MODEL<br/>latent_frames · INT<br/>另有 4 项"] -->|必填| N
-    B["text_conditioning · WOOSH_TEXT_COND<br/>video · WOOSH_VIDEO"] -->|可选| N
-    N -->|输出| Z["video_frames · IMAGE<br/>audio · AUDIO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Woosh Sampler · 接线图](art/node-003.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -91,15 +65,7 @@ flowchart LR
 
 工作流标识 `WooshLoadVideo`　·　菜单 `Woosh/Video`
 
-```mermaid
-flowchart LR
-    N["Woosh Video Loader"]
-    B["image_batch · IMAGE<br/>max_duration_s · FLOAT<br/>video_path · STRING"] -->|可选| N
-    N -->|输出| Z["video · WOOSH_VIDEO"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![Woosh Video Loader · 接线图](art/node-004.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
