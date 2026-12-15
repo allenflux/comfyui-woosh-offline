@@ -1,47 +1,81 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Woosh · 根据画面动作与文字描述生成音效"></h1>
+# Woosh
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/115-video-from-images.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 Woosh 根据文字描述或视频画面生成音效。可以单独描述目标声音，也可以载入视频，让采样器参考画面中的动作节奏生成配套音轨。
+## 简介
 
-## 使用示例
+用 Woosh 根据文字描述或视频画面生成音效。
 
-![载入待配音视频 → 描述目标音效 → 编码文字并采样 → 对照画面试听音轨](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 根据文字描述或视频内容生成音效
+- 可接收视频文件路径或成批图像
+- 通过 `max_duration_s` 限制生成音效的时长
+
+<a name="catalog"></a>
+
+[查看全部 4 个节点及接线图](docs-cn/nodes.md)
+
+## 示例
+
+<details>
+<summary>为画面动作生成音效</summary>
+
+为视频中的脚步、撞击等动作制作音效时，载入片段并描述要听到的声音。合成后对照画面试听，检查声音起点与动作是否对齐。
+
+相关节点　[Woosh Video Loader](docs-cn/ports-01.md#node-4) · [Woosh TextConditioning](docs-cn/ports-01.md#node-1) · [Woosh Sampler](docs-cn/ports-01.md#node-3)
+
+![为画面动作生成音效](docs-cn/art/workflow.svg)
+
+![Woosh Video Loader 接线图](docs-cn/art/node-004.svg)
+
+</details>
+
+<details>
+<summary>将图像批次封装为视频</summary>
+
+把两张 `8 × 8` 的纯色图作为 `image_batch` 输入，生成带帧率信息的视频对象。
+
+示例节点　[Woosh Video Loader](docs-cn/ports-01.md#node-4)
+
+![将图像批次封装为视频](docs-cn/art/node-004.svg)
+
+</details>
+
+<details>
+<summary>分别用视频和文字生成音效</summary>
+
+![分别用视频和文字生成音效](example_workflows/woosh_example_workflow.png)
+
+</details>
+
+## ComfyUI 工作流
+
+[将图像批次封装为视频 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/115-video-from-images.json)
+
+预览文本应包含 `rate`。
+
+[分别用视频和文字生成音效 · JSON](example_workflows/woosh_example_workflow.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **0.2.13**　·　**4** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-woosh-offline@0.2.13 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **Woosh TextConditioning**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `Woosh Sampler`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+---
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [Woosh TextConditioning](docs-cn/ports-01.md#node-1) | `WooshTextEncode` | 1 / 0 | `WOOSH_TEXT_COND` |
-| [Woosh Model Loader](docs-cn/ports-01.md#node-2) | `WooshLoadFlow` | 2 / 0 | `WOOSH_GEN_MODEL` |
-| [Woosh Sampler](docs-cn/ports-01.md#node-3) | `WooshSample` | 8 / 2 | `IMAGE` · `AUDIO` |
-| [Woosh Video Loader](docs-cn/ports-01.md#node-4) | `WooshLoadVideo` | 0 / 3 | `WOOSH_VIDEO` |
-
-## 参考资料
-
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
